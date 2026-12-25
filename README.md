@@ -12,7 +12,7 @@ node main.ts
 
 ## The idea
 
-The prize goes to the top five by net PnL, so a day that ends at +4.5 SOL is worth far more than one at +1 SOL. In past rounds of this game with more than 1,000 entries, fifth place needed +0.7 to +9.4 SOL, with a middle value near +2.9 SOL.
+The prize goes to the top five by net PnL, so a day that ends at +4.5 SOL is worth far more than one at +1 SOL. In past rounds of this game with more than 1,000 entries, fifth place needed +0.7 to +9.4 SOL, with a median of +2.7 SOL.
 
 No entry filter we tested on past windows kept a positive edge on windows it had not seen. The bot therefore does not claim to predict coins. It looks for the few moments when a large stake can move fast, and it keeps the number of paid round trips low:
 
@@ -35,7 +35,9 @@ make.fun publishes the final data of finished rounds. The shipped code was repla
 | Losing windows | -0.6 to -8.9 SOL |
 | Kit's dev window (`grade-local`) | -3.89 SOL, 46.1% drawdown, both runs identical |
 
-Read these numbers with two limits in mind. The parameters were chosen on the same windows, at the middle of a flat region, so a new window should do somewhat worse. The average result is slightly negative: this is a bet on reaching a prize place, not a strategy for real money.
+Those windows also helped to choose the parameters, so the table flatters the bot. As a fairer test, we picked settings on half of the days and scored them on the other half, 24 times. On the unseen half, a window reached a typical top-five score about 28% of the time, and the average result was -1.5 SOL. Random settings of the same design scored almost the same, so the design matters more than the exact numbers.
+
+This is a bet on reaching a prize place. It loses money on average and is not a strategy for real funds.
 
 ## Files
 
