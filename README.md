@@ -29,7 +29,7 @@ make.fun publishes the final data of finished rounds. The shipped code was repla
 
 | Measure | Result |
 | --- | --- |
-| Windows that ended positive | 19 of 35, each between +4.4 and +7.1 SOL |
+| Windows that ended positive | 18 of 35, each between +4.4 and +7.1 SOL |
 | Top-five results on boards with more than 1,000 entries | 8 of 21 |
 | Coins with a qualifying round trip | 23 or more in every window |
 | Losing windows | -0.6 to -8.9 SOL |

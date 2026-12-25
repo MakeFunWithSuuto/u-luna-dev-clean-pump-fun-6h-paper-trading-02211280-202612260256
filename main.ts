@@ -112,7 +112,10 @@ function onBatch(state: BotState, batch: Batch): OrderInput[] {
   const openSlots = state.hello.caps.max_open_positions - state.committedPositionCount();
   const decisions = policy.decide({ slot: batch.slot, freeCash, equity, openSlots, held, pendingBuySol, pendingSell }, candidates);
   const orders = decisions.map((d) => toOrder(d, state));
-  return [...orders, ...roundTrips.decide(state, traded, openSlots - orders.length, (mint) => policy.owns(mint))];
+
+  // Only a buy can take a slot; the small round trips get what is left.
+  const buys = decisions.filter((d) => d.side === 'buy').length;
+  return [...orders, ...roundTrips.decide(state, traded, openSlots - buys, (mint) => policy.owns(mint))];
 }
 
 await runBot({ onBatch });

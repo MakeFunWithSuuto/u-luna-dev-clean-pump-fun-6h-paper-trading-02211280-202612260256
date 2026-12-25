@@ -91,7 +91,8 @@ export class Policy {
     const gain = holding.cost > 0 ? holding.value / holding.cost - 1 : 0;
     if (gain <= -PARAMS.stop) return true;
     if (holding.coin.realSol >= PARAMS.doorSol) return true;
-    if (slot - trade.openedSlot >= PARAMS.stallSlots && gain < 0) return true;
+    const stalled = slot - trade.openedSlot >= PARAMS.stallSlots && gain < 0;
+    if (stalled) return true;
     const armed = trade.peakPrice >= trade.entryPrice * (1 + PARAMS.trailArm);
     return armed && holding.coin.price <= trade.peakPrice * PARAMS.trailKeep;
   }

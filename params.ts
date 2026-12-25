@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
-// Every number the rule uses. Each was set to the middle of a flat region across 54 six-hour windows
-// (35 past final windows and the dev window), never to the best single result.
+// Every number the rule uses. Tested on 54 six-hour windows, cut from the dev window and the published
+// data of 35 finished rounds. Each number sits inside a flat region: moving one of them a little changes
+// the chance of a top-five score by a few points at most.
 
 export const PARAMS = {
   // Which coins may be opened, each at most once.
